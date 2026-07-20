@@ -491,11 +491,20 @@ struct mount_attr {
 #define PR_CAP_AMBIENT_CLEAR_ALL 4
 #endif /* !defined(PR_CAP_AMBIENT) */
 
+/*
+ * These must be guarded individually: kernel headers from ~5.14 onwards define
+ * PR_SCHED_CORE and PR_SCHED_CORE_CREATE but not PR_SCHED_CORE_SCOPE_*, so an
+ * all-or-nothing guard on PR_SCHED_CORE leaves the latter undefined there.
+ */
 #if !defined(PR_SCHED_CORE)
 #define PR_SCHED_CORE 62
-#define PR_SCHED_CORE_CREATE 1
-#define PR_SCHED_CORE_SCOPE_THREAD_GROUP 1
 #endif /* !defined(PR_SCHED_CORE) */
+#if !defined(PR_SCHED_CORE_CREATE)
+#define PR_SCHED_CORE_CREATE 1
+#endif /* !defined(PR_SCHED_CORE_CREATE) */
+#if !defined(PR_SCHED_CORE_SCOPE_THREAD_GROUP)
+#define PR_SCHED_CORE_SCOPE_THREAD_GROUP 1
+#endif /* !defined(PR_SCHED_CORE_SCOPE_THREAD_GROUP) */
 
 /* =========================================================================
  * SECCOMP_FILTER_FLAG_* flags
